@@ -22,6 +22,7 @@ interface BackofficeERPPortalProps {
 
 export default function BackofficeERPPortal({ user, onLogout }: BackofficeERPPortalProps) {
   const isOwner = user.Role === "SuperAdmin";
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [section, setSection] = useState<
     | "dashboard"
     | "inventory"
@@ -161,73 +162,93 @@ export default function BackofficeERPPortal({ user, onLogout }: BackofficeERPPor
 
   return (
     <div className="min-h-screen bg-[#020617] text-[#F8FAFC] flex flex-col lg:flex-row">
-      <aside className="w-full lg:w-68 bg-[#0F172A] border-b lg:border-b-0 lg:border-r border-slate-800 p-5 flex flex-col justify-between shrink-0">
-        <div className="space-y-6">
-          <div className="flex items-center gap-3 pb-4 border-b border-slate-800">
-            <div
-              className={`h-10 w-10 rounded-xl flex items-center justify-center font-black text-sm border ${
-                isOwner
-                  ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
-                  : "bg-sky-500/15 border-sky-500/40 text-sky-300"
-              }`}
-            >
-              PC
-            </div>
-            <div>
-              <p className="font-bold text-sm">PCForge ERP</p>
-              <span
-                className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
-                  isOwner ? "bg-amber-500/20 text-amber-300" : "bg-sky-500/20 text-sky-300"
-                }`}
-              >
-                {isOwner ? "SuperAdmin (Owner)" : "Admin (Staff)"}
-              </span>
-            </div>
-          </div>
+      {sidebarOpen && (
+        <aside className="w-full lg:w-68 bg-[#0F172A] border-b lg:border-b-0 lg:border-r border-slate-800 p-5 flex flex-col justify-between shrink-0">
+          <div className="space-y-6">
+            <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-800">
+              <div className="flex items-center gap-3">
+                <div
+                  className={`h-10 w-10 rounded-xl flex items-center justify-center font-black text-sm border ${
+                    isOwner
+                      ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
+                      : "bg-sky-500/15 border-sky-500/40 text-sky-300"
+                  }`}
+                >
+                  PC
+                </div>
+                <div>
+                  <p className="font-bold text-sm">PCForge ERP</p>
+                  <span
+                    className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                      isOwner ? "bg-amber-500/20 text-amber-300" : "bg-sky-500/20 text-sky-300"
+                    }`}
+                  >
+                    {isOwner ? "SuperAdmin (Owner)" : "Admin (Staff)"}
+                  </span>
+                </div>
+              </div>
 
-          <nav className="space-y-1">
-            {navItems.map((item) => (
               <button
-                key={item.id}
-                onClick={() => setSection(item.id as any)}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                  section === item.id
-                    ? "bg-[#10B981] text-slate-950"
-                    : "text-slate-300 hover:bg-[#1E293B]"
-                }`}
+                onClick={() => setSidebarOpen(false)}
+                title="Hide Sidebar"
+                className="text-slate-400 hover:text-slate-100 bg-[#1E293B] hover:bg-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
               >
-                <span>{item.icon}</span>
-                <span>{item.label}</span>
+                ✕
               </button>
-            ))}
-          </nav>
-        </div>
+            </div>
 
-        <div className="pt-6 border-t border-slate-800 mt-6 space-y-3">
-          <div className="text-xs">
-            <p className="font-semibold text-slate-200">{user.FullName}</p>
-            <p className="text-slate-400 truncate">{user.Email}</p>
+            <nav className="space-y-1">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setSection(item.id as any)}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                    section === item.id
+                      ? "bg-[#10B981] text-slate-950"
+                      : "text-slate-300 hover:bg-[#1E293B]"
+                  }`}
+                >
+                  <span>{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </nav>
           </div>
-          <button
-            onClick={onLogout}
-            className="w-full bg-[#1E293B] hover:bg-slate-700 py-2 rounded-lg text-xs font-semibold cursor-pointer"
-          >
-            Switch Role / Logout
-          </button>
-        </div>
-      </aside>
+
+          <div className="pt-6 border-t border-slate-800 mt-6 space-y-3">
+            <div className="text-xs">
+              <p className="font-semibold text-slate-200">{user.FullName}</p>
+              <p className="text-slate-400 truncate">{user.Email}</p>
+            </div>
+            <button
+              onClick={onLogout}
+              className="w-full bg-[#1E293B] hover:bg-slate-700 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+            >
+              Switch Role / Logout
+            </button>
+          </div>
+        </aside>
+      )}
 
       <main className="flex-1 p-6 md:p-8 overflow-y-auto space-y-8">
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-5">
-          <div>
-            <h1 className="text-2xl font-bold capitalize">
-              {navItems.find((n) => n.id === section)?.label}
-            </h1>
-            <p className="text-xs text-slate-400 mt-0.5">
-              {isOwner
-                ? "Owner Governance • Recognized Paid Revenue, Cost Margins & Payment Gateway Trails"
-                : "Staff Operations • Payment Verification, Order Fulfillment & Stock Control"}
-            </p>
+          <div className="flex items-start sm:items-center gap-3">
+            <button
+              onClick={() => setSidebarOpen((prev) => !prev)}
+              className="bg-[#1E293B] hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-lg text-xs font-semibold shrink-0 cursor-pointer"
+            >
+              {sidebarOpen ? "◀ Hide Menu" : "☰ Show Menu"}
+            </button>
+            <div>
+              <h1 className="text-2xl font-bold capitalize">
+                {navItems.find((n) => n.id === section)?.label}
+              </h1>
+              <p className="text-xs text-slate-400 mt-0.5">
+                {isOwner
+                  ? "Owner Governance • Recognized Paid Revenue, Cost Margins & Payment Gateway Trails"
+                  : "Staff Operations • Payment Verification, Order Fulfillment & Stock Control"}
+              </p>
+            </div>
           </div>
           {lowStockProducts.length > 0 && (
             <button
