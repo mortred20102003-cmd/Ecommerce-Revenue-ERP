@@ -1,0 +1,16 @@
+services:
+  erp_mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: itd100_erp_mssql
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=ErpStrong@Password123
+      - MSSQL_PID=Developer
+    ports:
+      - "1434:1433" # Host port 1434 avoids conflict with Bank System on 1433
+    volumes:
+      - erp_mssql_data:/var/opt/mssql
+      - ./database:/usr/src/app/database
+
+volumes:
+  erp_mssql_data:
