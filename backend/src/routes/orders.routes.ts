@@ -72,8 +72,10 @@ router.post('/orders/checkout', async (req: Request, res: Response) => {
     const gatewayProvider =
       resolvedMethod === 'Maya'
         ? 'Maya Business Sandbox'
-        : resolvedMethod === 'GCash' || resolvedMethod === 'Credit Card'
-        ? 'PayMongo Sandbox'
+        : resolvedMethod === 'GCash'
+        ? 'GCash Direct Sandbox'
+        : resolvedMethod === 'Credit Card'
+        ? 'Visa / Mastercard 3DS Sandbox'
         : resolvedMethod === 'Bank Transfer'
         ? 'InstaPay / PESONet'
         : 'Cash on Delivery';
